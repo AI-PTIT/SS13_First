@@ -1,0 +1,184 @@
+          PROMPT HISTORY - HOTEL & RESORT MANAGEMENT SYSTEM
+
+--- Prompt #1: System Context & Initial Requirements Analysis ---
+
+"I am working as an IT Consultant & System Analyst for a mid-sized hotel chain
+that operates 3-5 properties. Each property has 50-200 rooms across multiple
+categories (Standard, Deluxe, Suite, Presidential). The hotels also offer
+ancillary services such as spa, restaurant, laundry, and airport shuttle.
+
+I need to design a Hotel & Resort Management System. Please help me:
+1. Identify the core modules (at least 4) this system should have
+2. Identify the key actors/user roles (at least 4) who will interact with the
+   system
+3. Provide a brief description of each module's primary responsibilities
+4. Describe the main business workflows (booking lifecycle, check-in to
+   check-out flow)"
+
+
+--- Prompt #2: Detailed User Stories for Each Actor ---
+
+"Based on the 4 modules and 4 actors you identified, please write detailed
+User Stories for each actor using the standard format:
+  'As a [role], I want to [action], so that [benefit].'
+
+Requirements:
+- Provide at least 4 user stories per actor
+- Cover the most critical business workflows: reservation, check-in/check-out,
+  billing, housekeeping, and service management
+- Prioritize each story as HIGH, MEDIUM, or LOW
+- Include acceptance criteria for each HIGH priority story"
+
+
+--- Prompt #3: Use Case Diagram (Mermaid) ---
+
+"Create a Use Case Diagram using Mermaid.js syntax that visualizes the
+interactions between all 4 actors and the system's main use cases.
+
+Requirements:
+- Group the use cases by module
+- Every actor must have at least 3 associated use cases
+- Include <<include>> and <<extend>> relationships where appropriate
+- Use clear labeling and proper UML notation"
+
+
+--- Prompt #4: Refine and Improve the Use Case Diagram ---
+
+"The Use Case diagram needs several improvements:
+1. Add a 'Housekeeping Staff' actor — currently missing. They should have use
+   cases for: View Assigned Tasks, Update Room Cleaning Status, and Report
+   Maintenance Issue
+2. The Manager actor should also have 'Generate Occupancy Report' and 'Manage
+   Pricing & Promotions' use cases
+3. Add an <<extend>> relationship from 'Request Extra Service' extending the
+   'Check-in' use case
+4. The Guest actor is missing 'Cancel Reservation' and 'View Booking History'
+   use cases — please add them
+5. Add a 'Process Refund' use case for the Receptionist that extends 'Cancel
+   Reservation'
+
+Please regenerate the complete updated Use Case diagram with all corrections."
+
+
+--- Prompt #5: Database Design - Entity Relationship Diagram (ERD) ---
+
+"Now design the database schema as an Entity-Relationship Diagram (ERD) using
+Mermaid.js erDiagram syntax.
+
+Requirements:
+- Include at minimum these entities: Guest, Room, RoomType, Booking, Invoice,
+  Service, Staff
+- Each entity must have at least 5-6 meaningful attributes with proper data
+  types
+- Define proper primary keys (PK) and foreign keys (FK)
+- Show cardinality relationships (one-to-one, one-to-many, many-to-many)
+  clearly
+- Follow database normalization principles (at least 3NF)"
+
+
+--- Prompt #6: Refine and Normalize the ERD ---
+
+"The ERD needs the following refinements and additions:
+
+1. Add a 'status' ENUM field to the Booking table with values: PENDING,
+   CONFIRMED, CHECKED_IN, CHECKED_OUT, CANCELLED — this is critical for
+   tracking the booking lifecycle
+2. Create a separate 'RoomType' table linked to Room (one-to-many) instead of
+   storing type as a plain string — this enables dynamic pricing per room type
+3. Add a 'ServiceUsage' junction table that tracks which services each guest
+   used during their stay, including: quantity, unit_price, total_price, and
+   timestamp
+4. Add a 'HousekeepingTask' table linked to both Room and Staff, with fields:
+   task_type (CLEANING/MAINTENANCE/INSPECTION), status, priority, scheduled_at,
+   completed_at
+5. Separate 'Payment' from 'Invoice' — an Invoice can have multiple Payments
+   to support split payments and different payment methods (cash, card, bank
+   transfer)
+6. Add an 'audit_log' concept — include created_at and updated_at timestamps
+   on all major tables
+
+Please regenerate the complete normalized ERD."
+
+
+--- Prompt #7: Compile Complete SRS Document ---
+
+"Now compile everything we have discussed into a complete Software Requirements
+Specification (SRS) document following the IEEE 830 standard structure.
+
+The document must include these sections:
+1. Introduction (Purpose, Scope, Definitions & Acronyms, References)
+2. Overall System Description (Product Perspective, Product Functions, User
+   Classes and Characteristics, Operating Environment, Constraints)
+3. Functional Requirements — organized by module with requirement IDs
+   (e.g., FR-BK-001)
+4. User Stories (the refined versions from Prompt #2)
+5. Use Case Diagram (the refined version from Prompt #4)
+6. Entity-Relationship Diagram (the refined version from Prompt #6)
+7. Non-Functional Requirements (Performance, Security, Scalability, Usability,
+   Availability)
+
+IMPORTANT formatting rules:
+- Use professional document formatting with proper heading numbering
+- Use tables for structured data
+- NO AI meta-commentary (no 'Here is your document', 'I hope this helps', etc.)
+- All content must be in English"
+
+
+--- Prompt #8: Add System Architecture & Technology Stack ---
+
+"Add a System Architecture section to the SRS document with:
+
+1. A high-level architecture diagram (Mermaid) showing three-tier architecture:
+   - Presentation Layer: Web Dashboard (React) + Mobile App (React Native)
+   - Business Logic Layer: API Gateway + Microservices (Spring Boot)
+   - Data Layer: PostgreSQL (primary DB) + Redis (caching) + S3 (file storage)
+
+2. Technology stack recommendation table with justifications for each choice
+
+3. Integration points with external systems:
+   - Payment Gateway (Stripe/VNPay)
+   - Email & SMS Notification Service (SendGrid/Twilio)
+   - Channel Manager APIs (Booking.com, Agoda, Expedia)
+   - Cloud Infrastructure (AWS/GCP)
+
+4. Deployment diagram showing how services are deployed"
+
+
+--- Prompt #9: REST API Endpoint Design ---
+
+"Design the REST API endpoints for the three most critical modules:
+
+1. Booking Management — endpoints for: create booking, get booking by ID,
+   list all bookings (with filters), update booking, cancel booking, check room
+   availability, process check-in, process check-out
+
+2. Room Management — endpoints for: CRUD operations on rooms, update room
+   status, search/filter rooms, get rooms by type, bulk status update
+
+3. Guest Management — endpoints for: register guest, get guest profile,
+   update guest info, search guests, get guest booking history
+
+Format as a table with columns:
+  HTTP Method | Endpoint | Description | Auth Required | Request Body Summary
+
+Follow RESTful naming conventions with proper resource naming and HTTP methods."
+
+
+--- Prompt #10: Final Review, Glossary & Quality Assurance ---
+
+"Please perform a final quality review of the entire SRS document:
+
+1. Cross-reference check: Ensure all entities in the ERD have corresponding
+   functional requirements, and all actors in the Use Case diagram have
+   matching User Stories
+2. Completeness check: Verify no critical hotel management features are missing
+   (e.g., room availability calendar, rate management, guest feedback)
+3. Consistency check: Make sure terminology is consistent throughout the
+   document (e.g., don't mix 'customer' and 'guest')
+4. Add a Glossary section defining all domain-specific terms
+5. Add a Document Revision History table at the beginning of the document
+6. Add a Traceability Matrix showing the mapping between: User Stories →
+   Functional Requirements → Use Cases → Database Entities
+
+Output the final polished version of the complete SRS document, ready for
+professional submission."
